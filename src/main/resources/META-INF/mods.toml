@@ -9,27 +9,27 @@ license="All Rights Reserved"
 #clientSideOnly=true #optional, default=false
 
 [[mods]]
-modId="examplemod"
-version="1.0.0"
-displayName="Example Mod"
+modId="survivalmod"
+version="0.0.1"
+displayName="サバイバルMOD"
 #updateJSONURL="https://example.com/updates.json" #optional
 #displayURL="https://example.com/" #optional
-#logoFile="examplemod.png" #optional
+logoFile="survival_icon.png" #optional
 #credits="" #optional
-authors="YourNameHere, OtherNameHere" #optional
+authors="Akaneko Studio" #optional
 #displayTest="MATCH_VERSION" #optional, default=MATCH_VERSION when not clientSideOnly, else IGNORE_ALL_VERSION
 
-description='''Example mod description.
-Newline characters can be used like this, and rendered on the mods screen properly.'''
+description='''Forge26.3対応！サバイバルMOD.
+ハードなマインクラフト生活を送りたい方におすすめ！すこしだけ普段のマイクラよりリアルに近い感じになっているよ！'''
 
-[[dependencies.examplemod]] #recommended
+[[dependencies.survivalmod]] #recommended
     modId="forge"
     mandatory=true
     versionRange="[66,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.examplemod]] #recommended
+[[dependencies.survivalmod]] #recommended
     modId="minecraft"
     mandatory=true
     versionRange="[26.3,26.4,)"
