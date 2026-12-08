@@ -6,8 +6,12 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 
 public class WaterHud {
 
@@ -23,7 +27,14 @@ public class WaterHud {
 
     public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker){
         Minecraft mc = Minecraft.getInstance();
+        Hud hud = mc.gui.hud;
+        LivingEntity vehicle = hud.getPlayerVehicleWithHealth();
+
         if (mc.gameMode == null || !mc.gameMode.canHurtPlayer()){
+            return;
+        }
+
+        if (hud.getVehicleMaxHearts(vehicle) > 0) {
             return;
         }
 
@@ -32,6 +43,14 @@ public class WaterHud {
 
         int right = width / 2 + 91;
         int y = height - 39 - 10;
+
+        Player player = mc.player;
+        if (player != null) {
+            boolean airShown = player.isEyeInFluid(FluidTags.WATER) || player.getAirSupply() < player.getMaxAirSupply();
+            if (airShown) {
+                y -= 10;
+            }
+        }
 
         int water = ClientWaterData.get();
 

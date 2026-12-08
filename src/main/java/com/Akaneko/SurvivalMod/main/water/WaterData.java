@@ -21,7 +21,7 @@ public class WaterData {
 
     public static int get(Player player){
         WaterSavedData data = storage(player);
-        return data = null ? MAX_WATER : data.get(player.getUUID());
+        return data == null ? MAX_WATER : data.get(player.getUUID());
     }
 
     public static void set(Player player, int value) {
