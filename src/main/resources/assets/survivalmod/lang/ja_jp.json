@@ -1,3 +1,5 @@
 {
-  "itemGroup.survival_main" : "サバイバルMODメインタブ"
+  "itemGroup.survival_main" : "サバイバルMODメインタブ",
+
+  "item.survivalmod.canteen" : "水筒"
 }

@@ -95,13 +95,12 @@ public class WaterEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        if (!isWaterBottole(event.getItem())) {
+        int restore = WaterItems.getRestore(event.getItem());
+        if (restore <= 0) {
             return;
         }
 
-        int newWater = WaterData.get(player) + WATER_BOTTOLE_RESTORE;
-        WaterData.set(player, newWater);
-        LOGGER.info("water bottole: now {}", WaterData.get(player));
+        WaterData.set(player, WaterData.get(player) + restore);
         sync(player);
     }
 
