@@ -1,6 +1,6 @@
 package com.Akaneko.SurvivalMod.regi;
 
-import com.Akaneko.SurvivalMod.item.food.Canteen;
+import com.Akaneko.SurvivalMod.item.food.drink.Canteen;
 import com.Akaneko.SurvivalMod.main.SurvivalMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
