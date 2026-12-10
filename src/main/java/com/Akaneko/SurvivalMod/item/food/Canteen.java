@@ -11,7 +11,6 @@ public class Canteen extends Item {
         super(properties
                 .stacksTo(1)
                 .food(SurvivalModFoods.CANTEEN));
-        new DrinkItem(properties, 5);
     }
 
     @Override
